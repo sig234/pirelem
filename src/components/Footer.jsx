@@ -1,10 +1,18 @@
 import { Link } from "react-router-dom";
 import { ChevronRight, MapPin, Phone, Mail } from "lucide-react";
 import Social from "./Social.jsx";
+import { useLanguage } from "../i18n.jsx";
 
-const links = [["Groupe", "/about"], ["Pôles d'expertise", "/expertises"], ["Réalisations", "/realisations"], ["Contact", "/contact"]];
+const links = [
+  ["group", "/about"],
+  ["expertise", "/expertises"],
+  ["projects", "/realisations"],
+  ["contact", "/contact"],
+];
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="relative pt-10 pb-12 bg-transparent border-t-4 border-[#00A859] overflow-hidden">
       {/* decorative wave */}
@@ -26,10 +34,10 @@ export default function Footer() {
 
           <div className="flex flex-col">
             <ul className="space-y-3">
-              {links.map(([t, to]) => (
+              {links.map(([key, to]) => (
                 <li key={to}>
                   <Link to={to} className="text-[#0A2540] text-sm font-bold uppercase tracking-wide hover:text-[#00A859] transition-colors flex items-center gap-2">
-                    <ChevronRight size={16} className="text-[#00A859]" /> {t}
+                    <ChevronRight size={16} className="text-[#00A859]" /> {t("footer." + key)}
                   </Link>
                 </li>
               ))}
@@ -37,20 +45,23 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col">
-            <h4 className="text-[#0A2540] font-bold text-sm uppercase tracking-wide mb-3">Informations de contact</h4>
+            <h4 className="text-[#0A2540] font-bold text-sm uppercase tracking-wide mb-3">{t("footer.contactInfo")}</h4>
             <div className="text-[#0A2540]/80 text-[13px] font-medium leading-relaxed mb-4 space-y-2">
               <div className="flex items-start gap-3">
                 <MapPin size={16} className="text-[#00A859] mt-0.5 flex-shrink-0" />
-                <span>N°85 Rue Nakhla, Angle Rue Prince Moulay Abdellah<br />1er étage Appt 1 – Hay El Houria<br />Casablanca – Maroc</span>
+                <span>
+                  {t("footer.addressLine1")}<br />
+                  {t("footer.addressLine3")}
+                </span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone size={16} className="text-[#00A859] flex-shrink-0" />
-                <span>(+212) 6.60.65.44.84</span>
+                <span>(+212) 6.21.81.41.65  / + 212 (0) 5 22 70 84 83 </span>
               </div>
             </div>
-            <h4 className="text-[#0A2540] font-bold text-sm uppercase tracking-wide mb-4 flex items-center gap-3">
+            <h4 className="text-[#0A2540] mb-4 flex items-center gap-3">
               <Mail size={16} className="text-[#00A859] flex-shrink-0" />
-              <span>Nous écrire : <a href="mailto:contact@pirelem.com" className="hover:text-[#00A859] transition-colors">contact@pirelem.com</a></span>
+              <span>contact@pirelem.com / info@pirelem.com</span>
             </h4>
           </div>
         </div>

@@ -3,23 +3,25 @@ import { motion } from "framer-motion";
 import { ChevronRight, CircleCheck } from "lucide-react";
 import Banner from "../components/Banner.jsx";
 import Arrow from "../components/Arrow.jsx";
-import { expertises } from "../data/expertises.js";
+import { expertises, getExpertiseCopy } from "../data/expertises.js";
+import { useLanguage } from "../i18n.jsx";
 
 export default function Expertises() {
+  const { t } = useLanguage();
   const [params, setParams] = useSearchParams();
   const current =
     expertises.find((e) => e.id === params.get("tab")) || expertises[0];
+  const localizedExpertises = expertises.map((item) => getExpertiseCopy(item, t));
+  const localizedCurrent = getExpertiseCopy(current, t);
 
   return (
     <>
       <Banner
-        tag="Savoir-faire"
-        title="Pôles d'Expertise"
-        strong="L'excellence au service de l'eau"
+        tag={t("expertisePage.tag")}
+        title={t("expertisePage.title")}
+        strong={t("expertisePage.strong")}
       >
-        De l'ingénierie préliminaire jusqu'à la mise en service, nos différents
-        pôles d'expertise couvrent l'intégralité du cycle de l'eau pour répondre
-        aux défis de demain.
+        {t("expertisePage.intro")}
       </Banner>
 
       <section className="bg-white">
@@ -28,7 +30,7 @@ export default function Expertises() {
             {/* ---------- Left menu ---------- */}
             <aside className="py-12 lg:pr-12 lg:border-r border-gray-100">
               <div role="tablist" className="flex flex-col">
-                {expertises.map((e) => {
+                {localizedExpertises.map((e) => {
                   const active = e.id === current.id;
                   return (
                     <button
@@ -69,23 +71,23 @@ export default function Expertises() {
               <div className="flex items-center gap-5 mb-5">
                 <span className="w-14 h-[2px] bg-[#00A859]" />
                 <span className="text-[#00A859] text-xs font-bold tracking-[0.3em] uppercase">
-                  {current.title}
+                  {localizedCurrent.title}
                 </span>
               </div>
 
               <h2 className="text-3xl md:text-4xl lg:text-[2.6rem] font-black text-[#0A2540] leading-tight tracking-tight mb-6">
-                {current.heading}
+                {localizedCurrent.heading}
               </h2>
               <p className="text-gray-500 text-lg leading-relaxed mb-10 max-w-3xl">
-                {current.intro}
+                {localizedCurrent.intro}
               </p>
 
               <h4 className="flex items-center gap-3 text-sm font-bold uppercase tracking-wide text-[#0A2540] mb-6">
                 <span className="w-2 h-2 rounded-full bg-[#00A859]" />
-                Compétences clés
+                {t("expertisePage.skills")}
               </h4>
               <div className="grid sm:grid-cols-2 gap-x-12 gap-y-4 mb-12">
-                {current.skills.map((s) => (
+                {localizedCurrent.skills.map((s) => (
                   <div key={s} className="flex items-start gap-3">
                     <CircleCheck
                       size={20}
@@ -98,8 +100,8 @@ export default function Expertises() {
               </div>
 
               <img
-                src={current.image}
-                alt={current.heading}
+                src={localizedCurrent.image}
+                alt={localizedCurrent.heading}
                 className="w-full h-[280px] md:h-[420px] object-cover rounded-2xl shadow-lg"
               />
 
@@ -107,7 +109,7 @@ export default function Expertises() {
                 to="/devis"
                 className="inline-flex items-center gap-3 bg-[#00A859] hover:bg-[#009049] text-white px-8 py-4 font-semibold tracking-wide transition-all text-sm mt-10"
               >
-                En savoir plus & Demander un Devis <Arrow />
+                {t("expertisePage.quote")} <Arrow />
               </Link>
             </motion.div>
           </div>

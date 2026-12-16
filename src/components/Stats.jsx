@@ -1,8 +1,15 @@
 import Reveal from "./Reveal.jsx";
-
-const items = [["20+", "Années d'expertise"], ["150+", "Installations réalisées"], ["300+", "Clients industriels"], ["100%", "Clés en main"]];
+import { useLanguage } from "../i18n.jsx";
 
 export default function Stats() {
+  const { t } = useLanguage();
+  const items = [
+    ["20+", t("stats.years")],
+    ["150+", t("stats.installations")],
+    ["300+", t("stats.clients")],
+    ["100%", t("stats.turnkey")],
+  ];
+
   return (
     <section className="py-0 bg-[#0A2540] border-t-[3px] border-[#00A859]">
       <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">

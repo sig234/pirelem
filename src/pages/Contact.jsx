@@ -5,18 +5,38 @@ import {
   Building2,
   Mail,
   Phone,
+  MapPin,
+  Clock,
   MessageSquare,
   ChevronDown,
+  Loader2,
 } from "lucide-react";
+import { useLanguage } from "../i18n.jsx";
+
+// 1) Create a free form at https://formspree.io with info@pirelem.com as the recipient.
+// 2) Put the form id (the part after /f/) in a .env file: VITE_FORMSPREE_ID=xxxxxxxx
+//    and add the same variable in Vercel > Project Settings > Environment Variables.
+const FORM_ENDPOINT = "https://formspree.io/f/mkjbbejp";
+
+  //"https://formspree.io/f/" + (import.meta.env.VITE_FORMSPREE_ID || "YOUR_FORM_ID");
+
+
+
+const MAP_QUERY =
+  "Avenue Joudar Mohamed Ben Abdellah, Hay Abrar, Moulay Rachid, Casablanca, Maroc";
+const MAP_SRC =
+  "https://www.google.com/maps?q=" + encodeURIComponent(MAP_QUERY) + "&z=16&output=embed";
+const MAP_LINK =
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(MAP_QUERY);
 
 const domains = [
-  "Traitement des eaux usées",
-  "Traitement des eaux de process",
-  "Station de pompage eau potable",
-  "Station de relevage/refoulement",
-  "Osmose inverse & Dessalement",
-  "Négoce d'équipements",
-  "Autre / Non défini",
+  { value: "Traitement des eaux usées", key: "expertise.waste.label" },
+  { value: "Traitement des eaux de process", key: "expertise.process.label" },
+  { value: "Station de pompage eau potable", key: "expertise.pumping.label" },
+  { value: "Station de relevage/refoulement", key: "expertise.lifting.label" },
+  { value: "Osmose inverse & Dessalement", key: "expertise.desalination.label" },
+  { value: "Négoce d'équipements", key: "expertise.equipment.label" },
+  { value: "Autre / Non défini", key: "contact.otherDomain" },
 ];
 const empty = {
   nom: "",
@@ -25,6 +45,7 @@ const empty = {
   tel: "",
   domaine: "",
   message: "",
+  _gotcha: "", // honeypot: real visitors never fill this
 };
 const inputCls =
   "w-full h-[60px] rounded-2xl border border-gray-200 bg-white pl-14 pr-4 text-[15px] text-[#0A2540] " +
@@ -33,224 +54,162 @@ const labelCls =
   "block mb-3 text-xs font-extrabold uppercase tracking-[0.12em] text-[#0A2540]";
 const iconCls = "absolute left-5 text-gray-400 pointer-events-none";
 
+const infoRows = [
+  { Icon: Mail, label: "contact.email", text: "info@pirelem.com / contact@pirelem.com", },
+  { Icon: Phone, label: "contact.phone", text: "(+212) 6.21.81.41.65/ + 212 (0) 5 22 70 84 83 ", href: "tel:+212621814165" },
+  { Icon: MapPin, label: "contact.address", textKey: "contact.addressValue", href: MAP_LINK, external: true },
+  { Icon: Clock, label: "contact.hours", textKey: "contact.hoursValue" },
+];
+
 export default function Contact() {
+  const { t } = useLanguage();
   const [f, setF] = useState(empty);
-  const [sent, setSent] = useState(false);
+  // status: "idle" | "sending" | "success" | "error"
+  const [status, setStatus] = useState("idle");
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
-  // Temporary: opens the visitor's mail app. Replace with a fetch() to your backend / Formspree.
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    const body = [
-      "Nom: " + f.nom,
-      "Société: " + f.societe,
-      "Email: " + f.email,
-      "Téléphone: " + f.tel,
-      "Domaine: " + f.domaine,
-      "",
-      f.message,
-    ].join("\n");
-    setSent(true);
-    window.location.href =
-      "mailto:contact@pirelem.com?subject=" +
-      encodeURIComponent("Demande de devis - " + f.domaine) +
-      "&body=" +
-      encodeURIComponent(body);
+    if (f._gotcha) return; // bot
+    setStatus("sending");
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          Nom: f.nom,
+          Société: f.societe,
+          email: f.email, // Formspree uses this as the reply-to address
+          Téléphone: f.tel,
+          Domaine: f.domaine || "Non précisé",
+          Message: f.message,
+          _subject: "Contact site PIRELEM – " + (f.domaine || "Demande"),
+        }),
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      setStatus("success");
+      setF(empty);
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
     <>
       <Banner
-        tag="Nous joindre"
-        title="Contact"
-        strong="Prêt à démarrer votre projet ?"
+        tag={t("contact.tag")}
+        title={t("contact.title")}
+        strong={t("contact.strong")}
       >
-        Nos experts hydrauliques sont à votre disposition pour vous accompagner
-        de l'étude préliminaire jusqu'à la mise en service.
+        {t("contact.intro")}
       </Banner>
+
       <section className="page bg-[#F8FAFC]">
         <div className="container contact-grid">
           <div>
             <span className="inline-flex items-center gap-2 bg-[#00A859]/10 text-[#00A859] text-xs font-bold px-4 py-2 rounded-full mb-5 tracking-widest uppercase border border-[#00A859]/20">
-              Contact & Devis
+              {t("contact.badge")}
             </span>
-            <h2 className="section-title">Décrivez votre Projet</h2>
+            <h2 className="section-title">{t("contact.formTitle")}</h2>
             <p style={{ marginBottom: 24 }}>
-              Un ingénieur spécialisé vous contactera dans les 24 heures pour
-              analyser votre besoin et vous proposer une solution technique
-              adaptée.
+              {t("contact.prompt")}
             </p>
+
             <div className="space-y-6 bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
-              <div class="flex items-start gap-4">
-                <div class="w-10 h-10 bg-[#00A859]/10 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5">
-                  <div class="w-3 h-3 rounded-full bg-[#00A859]"></div>
-                </div>
-                <div>
-                  <div class="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-1">
-                    Email
+              {infoRows.map(({ Icon, label, text, textKey, href, external }) => (
+                <div key={label} className="flex items-start gap-4">
+                  <div className="w-10 h-10 bg-[#00A859]/10 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5">
+                    <Icon size={18} strokeWidth={1.75} className="text-[#00A859]" />
                   </div>
-                  <a
-                    href="mailto:contact@pirelem.com"
-                    class="text-[#0A2540] font-semibold hover:text-[#00A859] transition-colors"
-                  >
-                    contact@pirelem.com
-                  </a>
-                </div>
-              </div>
-              <div class="flex items-start gap-4">
-                <div class="w-10 h-10 bg-[#00A859]/10 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5">
-                  <div class="w-3 h-3 rounded-full bg-[#00A859]"></div>
-                </div>
-                <div>
-                  <div class="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-1">
-                    Téléphone / GSM
+                  <div>
+                    <div className="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-1">
+                      {t(label)}
+                    </div>
+                    {href ? (
+                      <a
+                        href={href}
+                        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="text-[#0A2540] font-semibold hover:text-[#00A859] transition-colors"
+                      >
+                        {textKey ? t(textKey) : text}
+                      </a>
+                    ) : (
+                      <span className="text-[#0A2540] font-semibold">{textKey ? t(textKey) : text}</span>
+                    )}
                   </div>
-                  <a
-                    href="tel:+212660654484"
-                    class="text-[#0A2540] font-semibold hover:text-[#00A859] transition-colors"
-                  >
-                    (+212) 6.60.65.44.84
-                  </a>
                 </div>
-              </div>
-              <div class="flex items-start gap-4">
-                <div class="w-10 h-10 bg-[#00A859]/10 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5">
-                  <div class="w-3 h-3 rounded-full bg-[#00A859]"></div>
-                </div>
-                <div>
-                  <div class="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-1">
-                    Adresse
-                  </div>
-                  <a
-                    href="https://maps.google.com/?q=Casablanca,Maroc"
-                    class="text-[#0A2540] font-semibold hover:text-[#00A859] transition-colors"
-                  >
-                    N°85 Rue Nakhla, Angle Rue Prince Moulay Abdellah, 1er étage
-                    Appt 1, Hay El Houria – Casablanca, Maroc
-                  </a>
-                </div>
-              </div>
-              <div class="flex items-start gap-4">
-                <div class="w-10 h-10 bg-[#00A859]/10 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5">
-                  <div class="w-3 h-3 rounded-full bg-[#00A859]"></div>
-                </div>
-                <div>
-                  <div class="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-1">
-                    Horaires
-                  </div>
-                  <a
-                    href="#"
-                    class="text-[#0A2540] font-semibold hover:text-[#00A859] transition-colors"
-                  >
-                    Lun–Ven : 08h00 – 18h00
-                  </a>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
+
           <form
             onSubmit={submit}
             className="self-start bg-white rounded-3xl border border-gray-100 shadow-xl shadow-[#0A2540]/5 p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-7"
           >
+            {/* honeypot, hidden from people */}
+            <input
+              type="text"
+              name="_gotcha"
+              value={f._gotcha}
+              onChange={set("_gotcha")}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+
             <div>
-              <label htmlFor="nom" className={labelCls}>
-                Nom complet *
-              </label>
+              <label htmlFor="nom" className={labelCls}>{t("contact.name")}</label>
               <div className="relative flex items-center">
                 <User size={18} className={iconCls} />
-                <input
-                  id="nom"
-                  required
-                  value={f.nom}
-                  onChange={set("nom")}
-                  placeholder="Jean Martin"
-                  className={inputCls}
-                />
+                <input id="nom" required value={f.nom} onChange={set("nom")} className={inputCls} />
               </div>
             </div>
 
             <div>
-              <label htmlFor="societe" className={labelCls}>
-                Société *
-              </label>
+              <label htmlFor="societe" className={labelCls}>{t("contact.company")}</label>
               <div className="relative flex items-center">
                 <Building2 size={18} className={iconCls} />
-                <input
-                  id="societe"
-                  required
-                  value={f.societe}
-                  onChange={set("societe")}
-                  placeholder="Votre Entreprise SARL"
-                  className={inputCls}
-                />
+                <input id="societe" required value={f.societe} onChange={set("societe")} placeholder={t("contact.companyPlaceholder")} className={inputCls} />
               </div>
             </div>
 
             <div>
-              <label htmlFor="email" className={labelCls}>
-                Email professionnel *
-              </label>
+              <label htmlFor="email" className={labelCls}>{t("contact.businessEmail")}</label>
               <div className="relative flex items-center">
                 <Mail size={18} className={iconCls} />
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  value={f.email}
-                  onChange={set("email")}
-                  placeholder="vous@entreprise.com"
-                  className={inputCls}
-                />
+                <input id="email" type="email" required value={f.email} onChange={set("email")} placeholder={t("contact.emailPlaceholder")} className={inputCls} />
               </div>
             </div>
 
             <div>
-              <label htmlFor="tel" className={labelCls}>
-                Téléphone
-              </label>
+              <label htmlFor="tel" className={labelCls}>{t("contact.phoneField")}</label>
               <div className="relative flex items-center">
                 <Phone size={18} className={iconCls} />
-                <input
-                  id="tel"
-                  type="tel"
-                  value={f.tel}
-                  onChange={set("tel")}
-                  placeholder="+212 XXXXXXXXX"
-                  className={inputCls}
-                />
+                <input id="tel" type="tel" value={f.tel} onChange={set("tel")} placeholder={t("contact.phonePlaceholder")} className={inputCls} />
               </div>
             </div>
 
             <div className="md:col-span-2">
-              <label htmlFor="domaine" className={labelCls}>
-                Domaine concerné
-              </label>
+              <label htmlFor="domaine" className={labelCls}>{t("contact.domain")}</label>
               <div className="relative flex items-center">
                 <select
                   id="domaine"
                   value={f.domaine}
                   onChange={set("domaine")}
-                  className={
-                    inputCls.replace("pl-14", "pl-6").replace("pr-4", "pr-12") +
-                    " appearance-none cursor-pointer"
-                  }
+                  className={inputCls.replace("pl-14", "pl-6").replace("pr-4", "pr-12") + " appearance-none cursor-pointer"}
                 >
-                  <option value="">Sélectionnez un domaine...</option>
-                  {domains.map((d) => (
-                    <option key={d}>{d}</option>
+                  <option value="">{t("contact.selectDomain")}</option>
+                  {domains.map(({ value, key }) => (
+                    <option key={value} value={value}>{t(key)}</option>
                   ))}
                 </select>
-                <ChevronDown
-                  size={18}
-                  className="absolute right-5 text-[#0A2540] pointer-events-none"
-                />
+                <ChevronDown size={18} className="absolute right-5 text-[#0A2540] pointer-events-none" />
               </div>
             </div>
 
             <div className="md:col-span-2">
-              <label htmlFor="message" className={labelCls}>
-                Description du projet *
-              </label>
+              <label htmlFor="message" className={labelCls}>{t("contact.message")}</label>
               <div className="relative">
                 <MessageSquare size={18} className={iconCls + " top-5"} />
                 <textarea
@@ -258,12 +217,8 @@ export default function Contact() {
                   required
                   value={f.message}
                   onChange={set("message")}
-                  placeholder="Décrivez votre besoin, capacités de traitement, contraintes techniques..."
-                  className={
-                    inputCls
-                      .replace("h-[60px]", "h-[170px]")
-                      .replace("pr-4", "pr-5") + " py-4 resize-none"
-                  }
+                  placeholder={t("contact.messagePlaceholder")}
+                  className={inputCls.replace("h-[60px]", "h-[170px]").replace("pr-4", "pr-5") + " py-4 resize-none"}
                 />
               </div>
             </div>
@@ -271,22 +226,71 @@ export default function Contact() {
             <div className="md:col-span-2">
               <button
                 type="submit"
-                className="w-full rounded-2xl bg-gradient-to-r from-[#00A859] to-[#20B2AA] text-white font-bold text-lg py-4 shadow-lg shadow-[#00A859]/20 hover:shadow-xl hover:brightness-105 transition-all"
+                disabled={status === "sending"}
+                className="w-full rounded-2xl bg-gradient-to-r from-[#00A859] to-[#20B2AA] text-white font-bold text-lg py-4 shadow-lg shadow-[#00A859]/20 hover:shadow-xl hover:brightness-105 transition-all disabled:opacity-70 disabled:cursor-not-allowed inline-flex items-center justify-center gap-3"
               >
-                Envoyer ma Demande
+                {status === "sending" ? (
+                  <>
+                    <Loader2 size={20} className="animate-spin" /> {t("contact.sending")}
+                  </>
+                ) : (
+                  t("contact.send")
+                )}
               </button>
               <p className="text-center text-sm text-gray-400 mt-4">
-                Réponse garantie sous 24h · Aucun engagement
+                {t("contact.response")}
               </p>
-              {sent && (
-                <div className="mt-4 rounded-xl bg-emerald-50 text-emerald-800 font-semibold text-sm px-4 py-3 text-center">
-                  Merci ! Votre messagerie s'ouvre pour envoyer la demande.
-                </div>
-              )}
+
+              <div role="status" aria-live="polite">
+                {status === "success" && (
+                  <div className="mt-4 rounded-xl bg-emerald-50 text-emerald-800 font-semibold text-sm px-4 py-3 text-center">
+                    {t("contact.success")}
+                  </div>
+                )}
+                {status === "error" && (
+                  <div className="mt-4 rounded-xl bg-red-50 text-red-800 font-semibold text-sm px-4 py-3 text-center">
+                    {t("contact.error")}{" "}
+                    <a href="mailto:info@pirelem.com" className="underline">info@pirelem.com</a>.
+                  </div>
+                )}
+              </div>
             </div>
           </form>
         </div>
       </section>
+
+      {/* ---------- Map ---------- */}
+      <section className="bg-white">
+        <div className="container mx-auto px-8 py-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="line-separator mb-4" />
+              <h2 className="section-title !mb-0">{t("contact.findUs")}</h2>
+            </div>
+            <a
+              href={MAP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A2540] hover:text-[#00A859] transition-colors"
+            >
+              <MapPin size={16} className="text-[#00A859]" />
+              {t("contact.openMap")}
+            </a>
+          </div>
+          <div className="rounded-3xl overflow-hidden border border-gray-100 shadow-xl shadow-[#0A2540]/5">
+            <iframe
+              title={t("contact.mapTitle")}
+              src={MAP_SRC}
+              className="w-full h-[360px] md:h-[460px] border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
+
     </>
   );
+  
 }

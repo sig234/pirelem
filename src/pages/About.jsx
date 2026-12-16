@@ -3,45 +3,27 @@ import AboutIntro from "../components/AboutIntro.jsx";
 import Stats from "../components/Stats.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { ShieldCheck, Target, Lightbulb, Leaf, Users } from "lucide-react";
+import { useLanguage } from "../i18n.jsx";
 
 const values = [
-  [
-    "Exigence & Qualité",
-    "Nous ne faisons aucun compromis sur la qualité de nos installations. Chaque projet est exécuté avec une rigueur absolue pour garantir une durabilité maximale.",
-    ShieldCheck,
-  ],
-  [
-    "Performance",
-    "L'optimisation des rendements hydrauliques et énergétiques est au cœur de nos conceptions pour maximiser la rentabilité de vos investissements.",
-    Target,
-  ],
-  [
-    "Innovation",
-    "Nous intégrons les dernières technologies (membranes, IoT, automatisation SCADA) pour anticiper les défis de demain.",
-    Lightbulb,
-  ],
-  [
-    "Éco-responsabilité",
-    "Le traitement de l'eau est intrinsèquement lié à la préservation de l'environnement. Nous concevons des solutions minimisant l'impact écologique.",
-    Leaf,
-  ],
-  [
-    "Partenariat de confiance",
-    "Nous nous positionnons comme un véritable partenaire stratégique, engagé sur le long terme aux côtés de nos clients industriels.",
-    Users,
-  ],
+  ["value1", ShieldCheck],
+  ["value2", Target],
+  ["value3", Lightbulb],
+  ["value4", Leaf],
+  ["value5", Users],
 ];
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
     <>
       <Banner
-        tag="Le Groupe"
-        title="Qui sommes-nous"
-        strong="L'expertise au fil de l'eau"
+        tag={t("about.tag")}
+        title={t("about.title")}
+        strong={t("about.strong")}
       >
-        Découvrez l'histoire, la mission et les valeurs fondamentales qui
-        guident notre action depuis plus de deux décennies.
+        {t("about.intro")}
       </Banner>
 
       <AboutIntro id="qui-sommes-nous" />
@@ -50,20 +32,17 @@ export default function About() {
       <section className="mission page" id="mission">
         <div className="container mx-auto px-8 text-center max-w-3xl">
           <span className="inline-flex items-center gap-2 bg-[#00A859]/10 text-[#00A859] text-xs font-bold px-4 py-2 rounded-full mb-6 tracking-widest uppercase border border-[#00A859]/20">
-            Notre Mission
+            {t("about.mission")}
           </span>
-          <h2 class="text-3xl md:text-5xl font-black text-[#0A2540] mb-10 leading-tight">
-            Garantir l'accès à une eau{" "}
-            <span class="text-[#00A859]">pure, sûre</span> et{" "}
-            <span class="text-[#00A859]">durable</span> pour les industries et
-            les territoires.
+          <h2 className="text-3xl md:text-5xl font-black text-[#0A2540] mb-10 leading-tight">
+            {t("about.missionTitle")}{" "}
+            <span className="text-[#00A859]">{t("about.missionPure")}</span>{" "}
+            {t("about.missionAnd")}{" "}
+            <span className="text-[#00A859]">{t("about.missionSustainable")}</span>{" "}
+            {t("about.missionEnd")}
           </h2>
           <p>
-            La ressource en eau n'a jamais été aussi stratégique et sous
-            tension. Notre mission est d'apporter notre maîtrise technique
-            absolue pour traiter, valoriser et distribuer chaque goutte d'eau
-            avec la plus grande efficience. Nous transformons les contraintes
-            environnementales de nos clients en avantages compétitifs.
+            {t("about.missionText")}
           </p>
         </div>
       </section>
@@ -79,24 +58,22 @@ export default function About() {
               <div className="flex items-center gap-5 mb-4">
                 <span className="w-14 h-[2px] bg-[#00A859]" />
                 <span className="text-[#00A859] text-xs font-bold tracking-[0.3em] uppercase">
-                  ADN de l'entreprise
+                  {t("about.companyDNA")}
                 </span>
               </div>
               <h2 className="text-5xl md:text-6xl font-black text-white leading-none tracking-tight">
-                Nos valeurs
+                {t("about.valuesTitle")}
               </h2>
             </div>
             <p className="md:border-l md:border-white/10 md:pl-8 md:py-4 max-w-xl text-gray-400 text-lg leading-relaxed">
-              Plus que de simples mots, ces principes dictent nos choix
-              technologiques, nos méthodes de travail et notre relation avec nos
-              partenaires.
+              {t("about.valuesIntro")}
             </p>
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {values.map(([title, text, Icon], k) => (
+            {values.map(([key, Icon], k) => (
               <Reveal
-                key={title}
+                key={key}
                 y={20}
                 delay={(k % 3) * 0.1}
                 className="h-full"
@@ -109,9 +86,9 @@ export default function About() {
                       className="text-[#00A859]"
                     />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-4">{title}</h3>
+                  <h3 className="text-xl font-bold text-white mb-4">{t("about." + key + "Title")}</h3>
                   <p className="text-gray-400 text-sm leading-relaxed">
-                    {text}
+                    {t("about." + key + "Text")}
                   </p>
                 </div>
               </Reveal>

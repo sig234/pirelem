@@ -2,6 +2,7 @@
 export const expertises = [
   {
     id: "traitement-eaux-usees",
+    translationKey: "waste",
     icon: "Droplets",
     label: "Traitement des eaux usées",
     sub: "Domestiques & Industrielles",
@@ -20,6 +21,7 @@ export const expertises = [
   },
   {
     id: "eaux-process",
+    translationKey: "process",
     icon: "Settings",
     label: "Traitement des eaux de process",
     sub: "Traitement & Conditionnement",
@@ -38,6 +40,7 @@ export const expertises = [
   },
   {
     id: "station-pompage",
+    translationKey: "pumping",
     icon: "Factory",
     label: "Stations de pompage",
     sub: "Eau Potable",
@@ -56,6 +59,7 @@ export const expertises = [
   },
   {
     id: "station-relevage",
+    translationKey: "lifting",
     icon: "CircleArrowUp",
     label: "Stations de relevage",
     sub: "& de Refoulement",
@@ -74,6 +78,7 @@ export const expertises = [
   },
   {
     id: "osmose-inverse",
+    translationKey: "desalination",
     icon: "WavesHorizontal",
     label: "Osmose inverse & dessalement",
     sub: "Unités Sur Mesure",
@@ -92,6 +97,7 @@ export const expertises = [
   },
   {
     id: "negoce-equipements",
+    translationKey: "equipment",
     icon: "Wrench",
     label: "Négoce d'équipements",
     sub: "Hydrauliques & Électromécaniques",
@@ -109,3 +115,17 @@ export const expertises = [
     image: "/images/hero1.png",
   },
 ];
+
+export function getExpertiseCopy(expertise, t) {
+  const prefix = "expertise." + expertise.translationKey + ".";
+  return {
+    ...expertise,
+    label: t(prefix + "label"),
+    sub: t(prefix + "sub"),
+    title: t(prefix + "title"),
+    desc: t(prefix + "desc"),
+    heading: t(prefix + "heading"),
+    intro: t(prefix + "intro"),
+    skills: [1, 2, 3, 4].map((number) => t(prefix + "skill" + number)),
+  };
+}

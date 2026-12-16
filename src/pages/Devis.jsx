@@ -13,17 +13,21 @@ import {
   ClipboardList,
   FileSearch,
   FileCheck2,
+  Loader2,
 } from "lucide-react";
 import Banner from "../components/Banner.jsx";
+import { useLanguage } from "../i18n.jsx";
+
+const FORM_ENDPOINT = "https://formspree.io/f/mkjbbejp";
 
 const domains = [
-  "Traitement des eaux usées",
-  "Traitement des eaux de process",
-  "Station de pompage eau potable",
-  "Station de relevage/refoulement",
-  "Osmose inverse & Dessalement",
-  "Négoce d'équipements",
-  "Autre / Non défini",
+  { value: "Traitement des eaux usées", key: "expertise.waste.label" },
+  { value: "Traitement des eaux de process", key: "expertise.process.label" },
+  { value: "Station de pompage eau potable", key: "expertise.pumping.label" },
+  { value: "Station de relevage/refoulement", key: "expertise.lifting.label" },
+  { value: "Osmose inverse & Dessalement", key: "expertise.desalination.label" },
+  { value: "Négoce d'équipements", key: "expertise.equipment.label" },
+  { value: "Autre / Non défini", key: "contact.otherDomain" },
 ];
 const projectTypes = [
   "Nouvelle installation",
@@ -41,21 +45,9 @@ const delays = [
 ];
 
 const steps = [
-  [
-    ClipboardList,
-    "Décrivez votre projet",
-    "Remplissez le formulaire avec les informations clés de votre besoin.",
-  ],
-  [
-    FileSearch,
-    "Étude technique",
-    "Un ingénieur analyse votre demande et vous contacte sous 24 heures.",
-  ],
-  [
-    FileCheck2,
-    "Offre détaillée",
-    "Vous recevez une proposition technique et chiffrée, sans engagement.",
-  ],
+  [ClipboardList, 1],
+  [FileSearch, 2],
+  [FileCheck2, 3],
 ];
 
 const empty = {
@@ -106,8 +98,8 @@ function Select({ id, value, onChange, placeholder, options, required }) {
         className={selectCls}
       >
         <option value="">{placeholder}</option>
-        {options.map((o) => (
-          <option key={o}>{o}</option>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>{option.label}</option>
         ))}
       </select>
       <ChevronDown
@@ -119,44 +111,51 @@ function Select({ id, value, onChange, placeholder, options, required }) {
 }
 
 export default function Devis() {
+  const { t } = useLanguage();
   const [f, setF] = useState(empty);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle");
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
-  // Temporary: opens the visitor's mail app. Replace with a fetch() to your backend / Formspree.
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    const body = [
-      "Nom: " + f.nom,
-      "Société: " + f.societe,
-      "Email: " + f.email,
-      "Téléphone: " + f.tel,
-      "Domaine: " + f.domaine,
-      "Type de projet: " + f.type,
-      "Localisation: " + f.lieu,
-      "Capacité / débit estimé: " + f.capacite,
-      "Délai souhaité: " + f.delai,
-      "",
-      f.message,
-    ].join("\n");
-    setSent(true);
-    window.location.href =
-      "mailto:contact@pirelem.com?subject=" +
-      encodeURIComponent("Demande de devis - " + f.domaine) +
-      "&body=" +
-      encodeURIComponent(body);
+    setStatus("sending");
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          Nom: f.nom,
+          Société: f.societe,
+          email: f.email,
+          Téléphone: f.tel,
+          Domaine: f.domaine,
+          "Type de projet": f.type,
+          Localisation: f.lieu,
+          "Capacité / débit estimé": f.capacite,
+          "Délai souhaité": f.delai,
+          Message: f.message,
+          _subject: "Demande de devis - " + f.domaine,
+        }),
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      setStatus("success");
+      setF(empty);
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
     <>
       <Banner
-        tag="Devis gratuit"
-        title="Demander un Devis"
-        strong="Une solution technique sur mesure"
+        tag={t("quote.tag")}
+        title={t("quote.title")}
+        strong={t("quote.strong")}
       >
-        Décrivez-nous votre projet de traitement des eaux ou d'ingénierie
-        hydraulique. Nos ingénieurs étudient votre demande et vous répondent
-        sous 24 heures, sans engagement.
+        {t("quote.intro")}
       </Banner>
 
       <section className="page bg-[#F8FAFC]">
@@ -165,13 +164,13 @@ export default function Devis() {
             {/* ---------- Left: steps + contact ---------- */}
             <div>
               <span className="inline-flex items-center gap-2 bg-[#00A859]/10 text-[#00A859] text-xs font-bold px-4 py-2 rounded-full mb-5 tracking-widest uppercase border border-[#00A859]/20">
-                Comment ça marche
+                {t("quote.how")}
               </span>
-              <h2 className="section-title">Votre devis en 3 étapes</h2>
+              <h2 className="section-title">{t("quote.threeSteps")}</h2>
               <div className="space-y-5 mt-8">
-                {steps.map(([Icon, title, text], k) => (
+                {steps.map(([Icon, step], k) => (
                   <div
-                    key={title}
+                    key={step}
                     className="flex items-start gap-4 bg-white rounded-2xl p-6 border border-gray-100 shadow-sm"
                   >
                     <div className="w-12 h-12 bg-[#00A859]/10 rounded-xl flex-shrink-0 flex items-center justify-center">
@@ -183,11 +182,11 @@ export default function Devis() {
                     </div>
                     <div>
                       <div className="text-[#00A859] text-xs font-bold tracking-widest uppercase mb-1">
-                        Étape {k + 1}
+                        {t("quote.step")} {k + 1}
                       </div>
-                      <h3 className="text-[#0A2540] font-bold mb-1">{title}</h3>
+                      <h3 className="text-[#0A2540] font-bold mb-1">{t("quote.step" + step + "Title")}</h3>
                       <p className="text-gray-500 text-sm leading-relaxed">
-                        {text}
+                        {t("quote.step" + step + "Text")}
                       </p>
                     </div>
                   </div>
@@ -196,28 +195,28 @@ export default function Devis() {
 
               <div className="mt-8 rounded-2xl bg-[#0A2540] text-white p-8">
                 <h3 className="font-bold text-lg mb-2">
-                  Besoin d'une réponse rapide ?
+                  {t("quote.quickTitle")}
                 </h3>
                 <p className="text-gray-400 text-sm mb-5">
-                  Appelez-nous directement ou écrivez-nous.
+                  {t("quote.quickText")}
                 </p>
                 <a
                   href="tel:+212660654484"
                   className="block text-[#00A859] font-bold text-lg mb-1"
                 >
-                  (+212) 6.60.65.44.84
+                  (+212) 6.21.81.41.65  / + 212 (0) 5 22 70 84 83 
                 </a>
                 <a
-                  href="mailto:contact@pirelem.com"
+                  href="mailto:info@pirelem.com"
                   className="block text-gray-300 hover:text-[#00A859] transition-colors"
                 >
-                  contact@pirelem.com
+                  info@pirelem.com / contact@pirelem.com
                 </a>
                 <Link
                   to="/contact"
                   className="inline-block mt-5 text-sm font-semibold text-white/80 hover:text-[#00A859] transition-colors"
                 >
-                  Une simple question ? Page Contact →
+                  {t("quote.simpleQuestion")}
                 </Link>
               </div>
             </div>
@@ -227,38 +226,37 @@ export default function Devis() {
               onSubmit={submit}
               className="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-[#0A2540]/5 p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-7"
             >
-              <Field label="Nom complet *" id="nom" icon={User}>
+              <Field label={t("quote.name")} id="nom" icon={User}>
                 <input
                   id="nom"
                   required
                   value={f.nom}
                   onChange={set("nom")}
-                  placeholder="Jean Martin"
                   className={inputCls}
                 />
               </Field>
-              <Field label="Société *" id="societe" icon={Building2}>
+              <Field label={t("quote.company")} id="societe" icon={Building2}>
                 <input
                   id="societe"
                   required
                   value={f.societe}
                   onChange={set("societe")}
-                  placeholder="Votre Entreprise SARL"
+                  placeholder={t("quote.companyPlaceholder")}
                   className={inputCls}
                 />
               </Field>
-              <Field label="Email professionnel *" id="email" icon={Mail}>
+              <Field label={t("quote.businessEmail")} id="email" icon={Mail}>
                 <input
                   id="email"
                   type="email"
                   required
                   value={f.email}
                   onChange={set("email")}
-                  placeholder="vous@entreprise.com"
+                  placeholder={t("quote.emailPlaceholder")}
                   className={inputCls}
                 />
               </Field>
-              <Field label="Téléphone *" id="tel" icon={Phone}>
+              <Field label={t("quote.phone")} id="tel" icon={Phone}>
                 <input
                   id="tel"
                   type="tel"
@@ -272,15 +270,15 @@ export default function Devis() {
 
               <div className="md:col-span-2">
                 <label htmlFor="domaine" className={labelCls}>
-                  Domaine concerné *
+                {t("quote.domain")}
                 </label>
                 <Select
                   id="domaine"
                   required
                   value={f.domaine}
                   onChange={set("domaine")}
-                  placeholder="Sélectionnez un domaine..."
-                  options={domains}
+                  placeholder={t("quote.selectDomain")}
+                  options={domains.map(({ value, key }) => ({ value, label: t(key) }))}
                 />
               </div>
 
@@ -309,12 +307,12 @@ export default function Devis() {
                 />
               </div> */}
 
-              <Field label="Localisation du projet" id="lieu" icon={MapPin}>
+              <Field label={t("quote.location")} id="lieu" icon={MapPin}>
                 <input
                   id="lieu"
                   value={f.lieu}
                   onChange={set("lieu")}
-                  placeholder="Ville / Région"
+                  placeholder={t("quote.locationPlaceholder")}
                   className={inputCls}
                 />
               </Field>
@@ -330,7 +328,7 @@ export default function Devis() {
 
               <div className="md:col-span-2">
                 <label htmlFor="message" className={labelCls}>
-                  Description du projet *
+                  {t("quote.message")}
                 </label>
                 <div className="relative">
                   <MessageSquare size={18} className={iconCls + " top-5"} />
@@ -339,7 +337,7 @@ export default function Devis() {
                     required
                     value={f.message}
                     onChange={set("message")}
-                    placeholder="Décrivez votre besoin, capacités de traitement, contraintes techniques..."
+                    placeholder={t("quote.messagePlaceholder")}
                     className={
                       inputCls
                         .replace("h-[60px]", "h-[170px]")
@@ -352,18 +350,33 @@ export default function Devis() {
               <div className="md:col-span-2">
                 <button
                   type="submit"
-                  className="w-full rounded-2xl bg-gradient-to-r from-[#00A859] to-[#20B2AA] text-white font-bold text-lg py-4 shadow-lg shadow-[#00A859]/20 hover:shadow-xl hover:brightness-105 transition-all"
+                  disabled={status === "sending"}
+                  className="w-full rounded-2xl bg-gradient-to-r from-[#00A859] to-[#20B2AA] text-white font-bold text-lg py-4 shadow-lg shadow-[#00A859]/20 hover:shadow-xl hover:brightness-105 transition-all disabled:opacity-70 disabled:cursor-not-allowed inline-flex items-center justify-center gap-3"
                 >
-                  Envoyer ma demande de devis
+                  {status === "sending" ? (
+                    <>
+                      <Loader2 size={20} className="animate-spin" /> {t("contact.sending")}
+                    </>
+                  ) : (
+                    t("quote.submit")
+                  )}
                 </button>
                 <p className="text-center text-sm text-gray-400 mt-4">
-                  Réponse garantie sous 24h · Gratuit et sans engagement
+                  {t("quote.response")}
                 </p>
-                {sent && (
-                  <div className="mt-4 rounded-xl bg-emerald-50 text-emerald-800 font-semibold text-sm px-4 py-3 text-center">
-                    Merci ! Votre messagerie s'ouvre pour envoyer la demande.
-                  </div>
-                )}
+                <div role="status" aria-live="polite">
+                  {status === "success" && (
+                    <div className="mt-4 rounded-xl bg-emerald-50 text-emerald-800 font-semibold text-sm px-4 py-3 text-center">
+                      {t("contact.success")}
+                    </div>
+                  )}
+                  {status === "error" && (
+                    <div className="mt-4 rounded-xl bg-red-50 text-red-800 font-semibold text-sm px-4 py-3 text-center">
+                      {t("contact.error")}{" "}
+                      <a href="mailto:info@pirelem.com" className="underline">info@pirelem.com</a>.
+                    </div>
+                  )}
+                </div>
               </div>
             </form>
           </div>
