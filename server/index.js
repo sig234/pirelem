@@ -1,11 +1,15 @@
-import "dotenv/config";
+try { await import("dotenv/config"); } catch {}
 import express from "express";
 import cors from "cors";
 
 const app = express();
 app.set("trust proxy", 1);
 app.use(express.json({ limit: "20kb" }));
-app.use(cors({ origin: (process.env.ALLOWED_ORIGIN || "").split(",").map((s) => s.trim()) }));
+app.use(
+  cors({
+    origin: (process.env.ALLOWED_ORIGIN || "").split(",").map((s) => s.trim()),
+  })
+);
 
 const SYSTEM = `Tu es l'assistant virtuel de PIRELEM, société marocaine basée à Casablanca,
 spécialisée en ingénierie hydraulique et traitement des eaux depuis plus de 20 ans.
@@ -26,32 +30,45 @@ function limited(ip) {
   return arr.length > 20;
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function askGemini(messages) {
-  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash";
-  const r = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-    {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-goog-api-key": process.env.GEMINI_API_KEY,
-      },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM }] },
-        contents: messages.map((m) => ({
-          role: m.role === "assistant" ? "model" : "user",
-          parts: [{ text: m.content }],
-        })),
-        generationConfig: { maxOutputTokens: 800 },
-      }),
+  const models = [
+    process.env.GEMINI_MODEL || "gemini-3.5-flash",
+    process.env.GEMINI_FALLBACK_MODEL,
+  ].filter(Boolean);
+
+  for (const model of models) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            "x-goog-api-key": process.env.GEMINI_API_KEY,
+          },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: SYSTEM }] },
+            contents: messages.map((m) => ({
+              role: m.role === "assistant" ? "model" : "user",
+              parts: [{ text: m.content }],
+            })),
+            generationConfig: { maxOutputTokens: 800 },
+          }),
+        }
+      );
+      const data = await r.json();
+      if (r.ok) {
+        return data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ?? "";
+      }
+      console.error(`ERREUR GEMINI (${model}, essai ${attempt + 1}):`, r.status, JSON.stringify(data));
+      globalThis.lastErr = `${model} ${r.status} ${JSON.stringify(data)}`;
+      if (r.status !== 503 && r.status !== 429) break;
+      await sleep(1000 * (attempt + 1));
     }
-  );
-  const data = await r.json();
-  if (!r.ok) {
-    console.log("ERREUR GEMINI:", r.status, JSON.stringify(data));
-    return null;
   }
-  return data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ?? "";
+  return null;
 }
 
 async function askClaude(messages) {
@@ -66,7 +83,8 @@ async function askClaude(messages) {
   });
   const data = await r.json();
   if (!r.ok) {
-    console.log("ERREUR ANTHROPIC:", r.status, JSON.stringify(data));
+    console.error("ERREUR ANTHROPIC:", r.status, JSON.stringify(data));
+    globalThis.lastErr = `claude ${r.status} ${JSON.stringify(data)}`;
     return null;
   }
   return data.content?.[0]?.text ?? "";
@@ -90,11 +108,11 @@ app.post("/api/chat", async (req, res) => {
 
   try {
     const reply = process.env.PROVIDER === "claude" ? await askClaude(messages) : await askGemini(messages);
-    if (reply === null) return res.status(502).json({ error: "upstream" });
+    if (reply === null) return res.status(502).json({ error: "upstream", debug: globalThis.lastErr });
     res.json({ reply });
   } catch (e) {
-    console.log("ERREUR SERVEUR:", e);
-    res.status(500).json({ error: "server" });
+    console.error("ERREUR SERVEUR:", e);
+    res.status(500).json({ error: "server", debug: String(e) });
   }
 });
 
