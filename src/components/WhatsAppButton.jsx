@@ -9,7 +9,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t("contact.whatsapp")}
-      className="fixed bottom-5 right-6 z-50 inline-flex items-center gap-3 rounded-full bg-[#25D366] px-5 py-4 font-bold text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540]"
+      className="fixed bottom-24 right-6 z-50 inline-flex items-center gap-3 rounded-full bg-[#25D366] px-5 py-4 font-bold text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540]"
     >
       <svg
         aria-hidden="true"

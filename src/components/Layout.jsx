@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import WhatsAppButton from "./WhatsAppButton.jsx";
+import Chatbot from "./Chatbot.jsx";
 
 // Scrolls to #hash targets (e.g. /about#mission) or to the top on page change
 function ScrollManager() {
@@ -25,6 +26,7 @@ export default function Layout() {
       <main><Outlet /></main>
       <Footer />
       <WhatsAppButton />
+      <Chatbot />
     </>
   );
 }
