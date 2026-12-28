@@ -53,6 +53,11 @@ const translations = {
       expertiseDetail:
         "Cette organisation intégrée nous permet d'intervenir sur toute la chaîne de valeur — de l'étude à l'exploitation — avec le même niveau d'excellence et de rigueur.",
       learnMore: "En savoir plus",
+      partnersTag: "Nos partenaires",
+      partnersTitle: "Ils nous font confiance",
+      partnersDescription:
+        "Découvrez les partenaires qui accompagnent PIRELEM dans ses projets.",
+      partnersListLabel: "Liste défilante des logos partenaires",
       ctaTitle: "Un projet de traitement",
       ctaHighlight: "des eaux ? Parlons-en.",
       ctaDescription:
@@ -359,6 +364,11 @@ const translations = {
       expertiseDetail:
         "Our integrated approach lets us cover the entire value chain—from design to operation—with the same level of excellence and rigor.",
       learnMore: "Learn more",
+      partnersTag: "Our partners",
+      partnersTitle: "Trusted by our partners",
+      partnersDescription:
+        "Meet the partners who work alongside PIRELEM on its projects.",
+      partnersListLabel: "Scrolling list of partner logos",
       ctaTitle: "A water treatment",
       ctaHighlight: "project? Let's talk.",
       ctaDescription:

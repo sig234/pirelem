@@ -9,6 +9,7 @@ import Reveal from "../components/Reveal.jsx";
 import Arrow from "../components/Arrow.jsx";
 import { getExpertiseCopy } from "../data/expertises.js";
 import { useLanguage } from "../i18n.jsx";
+import PartnersMarquee from "../components/PartnersMarquee.jsx";
 
 // "waves-horizontal" is missing from this lucide-react version, so it is drawn here with the same paths as the original
 function WavesHorizontal({ size = 24, strokeWidth = 2, className = "" }) {
@@ -148,6 +149,9 @@ export default function Home() {
 
       {/* ---------- STATS ---------- */}
       <Stats />
+
+      {/* ---------- PARTNERS ---------- */}
+      <PartnersMarquee />
 
       {/* ---------- CTA ---------- */}
       <section className="relative py-24 bg-[#050E1A] overflow-hidden border-t-[3px] border-[#00A859]">

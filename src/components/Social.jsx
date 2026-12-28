@@ -1,5 +1,6 @@
 const FB = "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z";
 const LI = "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597846702238";
 const LINKEDIN_URL = "https://www.linkedin.com/in/soci%C3%A9t%C3%A9-pirelem-629866456";
 
 function Facebook({ s }) { return <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d={FB} /></svg>; }
@@ -15,7 +16,7 @@ function Instagram({ s }) {
 // variant="top": small icons in the dark top bar; variant="footer": bordered squares
 export default function Social({ variant = "top" }) {
   const items = [
-    ["Facebook", Facebook, "#1877F2", "#"],
+    ["Facebook", Facebook, "#1877F2", FACEBOOK_URL],
     ["Instagram", Instagram, "#E4405F", "#"],
     ["LinkedIn", LinkedIn, "#0A66C2", LINKEDIN_URL],
   ];
@@ -24,7 +25,7 @@ export default function Social({ variant = "top" }) {
       <div className="flex items-center gap-3 border-l border-white/10 pl-4 md:pl-5">
         {items.map(([name, Icon, c, href]) => (
           <a key={name} href={href} aria-label={name}
-             {...(name === "LinkedIn" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+             {...(["Facebook", "LinkedIn"].includes(name) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
              className="transition-colors" style={{ "--c": c }}
              onMouseEnter={(e) => (e.currentTarget.style.color = c)} onMouseLeave={(e) => (e.currentTarget.style.color = "")}>
             <Icon s={13} />
@@ -36,7 +37,7 @@ export default function Social({ variant = "top" }) {
     <div className="flex gap-2">
       {[items[0], items[2], items[1]].map(([name, Icon, c, href]) => (
         <a key={name} href={href} aria-label={name}
-           {...(name === "LinkedIn" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+           {...(["Facebook", "LinkedIn"].includes(name) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
            className="w-9 h-9 border border-gray-300 rounded-sm flex items-center justify-center text-[#0A2540] hover:bg-white transition-all"
            onMouseEnter={(e) => { e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }}
            onMouseLeave={(e) => { e.currentTarget.style.color = ""; e.currentTarget.style.borderColor = ""; }}>
