@@ -10,6 +10,7 @@ import Arrow from "../components/Arrow.jsx";
 import { getExpertiseCopy } from "../data/expertises.js";
 import { useLanguage } from "../i18n.jsx";
 import PartnersMarquee from "../components/PartnersMarquee.jsx";
+import Seo from "../components/Seo.jsx";
 
 // "waves-horizontal" is missing from this lucide-react version, so it is drawn here with the same paths as the original
 function WavesHorizontal({ size = 24, strokeWidth = 2, className = "" }) {
@@ -44,6 +45,14 @@ export default function Home() {
 
   return (
     <>
+    <Seo
+  path="/"
+  titleFr="PIRELEM | Traitement des Eaux & Ingénierie Hydraulique Maroc"
+  titleEn="PIRELEM | Water Treatment & Hydraulic Engineering Morocco"
+  descFr="PIRELEM à Casablanca : études, travaux et exploitation clés en main en traitement des eaux, osmose inverse et stations de pompage au Maroc."
+  descEn="PIRELEM in Casablanca: turnkey water treatment, reverse osmosis, pumping stations, and hydraulic engineering across Morocco."
+/>
+
       {/* ---------- HERO ---------- */}
       <section className="relative h-screen min-h-[680px] overflow-hidden bg-[#050E1A]">
         {slides.map((s, k) => (

@@ -4,6 +4,7 @@ import Stats from "../components/Stats.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { ShieldCheck, Target, Lightbulb, Leaf, Users } from "lucide-react";
 import { useLanguage } from "../i18n.jsx";
+import Seo from "../components/Seo.jsx";
 
 const values = [
   ["value1", ShieldCheck],
@@ -18,6 +19,14 @@ export default function About() {
 
   return (
     <>
+    <Seo
+  path="/about"
+  titleFr="Qui sommes-nous | PIRELEM Maroc"
+  titleEn="About Us | PIRELEM Morocco"
+  descFr="Découvrez PIRELEM à Casablanca : plus de 20 ans d'expertise en ingénierie hydraulique, mission, valeurs et solutions clés en main au Maroc."
+  descEn="Discover PIRELEM in Casablanca: over 20 years of hydraulic engineering expertise, mission, values, and turnkey water solutions in Morocco."
+/>
+
       <Banner
         tag={t("about.tag")}
         title={t("about.title")}

@@ -631,14 +631,9 @@ export function LanguageProvider({ children }) {
     () => window.localStorage.getItem("pirelem-language") === "en" ? "en" : "fr",
   );
 
-  useEffect(() => {
+useEffect(() => {
     window.localStorage.setItem("pirelem-language", language);
     document.documentElement.lang = language;
-    document.title = translations[language].meta.title;
-    const description = document.querySelector('meta[name="description"]');
-    if (description) {
-      description.setAttribute("content", translations[language].meta.description);
-    }
   }, [language]);
 
   const t = (key) =>

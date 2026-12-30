@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Banner from "../components/Banner.jsx";
 import { useLanguage } from "../i18n.jsx";
+import Seo from "../components/Seo.jsx";
 
 const FORM_ENDPOINT = "https://formspree.io/f/mkjbbejp";
 
@@ -150,6 +151,13 @@ export default function Devis() {
 
   return (
     <>
+    <Seo
+  path="/devis"
+  titleFr="Demander un Devis Gratuit | PIRELEM Maroc"
+  titleEn="Request a Free Quote | PIRELEM Morocco"
+  descFr="Devis gratuit sous 24h pour vos projets de traitement des eaux, osmose inverse, pompage ou équipements hydrauliques au Maroc."
+  descEn="Free quote within 24 hours for water treatment, reverse osmosis, pumping stations, or hydraulic equipment projects in Morocco."
+/>
       <Banner
         tag={t("quote.tag")}
         title={t("quote.title")}
@@ -201,7 +209,7 @@ export default function Devis() {
                   {t("quote.quickText")}
                 </p>
                 <a
-                  href="tel:+212660654484"
+                  href="tel:+212621814165"
                   className="block text-[#00A859] font-bold text-lg mb-1"
                 >
                   (+212) 6.21.81.41.65  / + 212 (0) 5 22 70 84 83 

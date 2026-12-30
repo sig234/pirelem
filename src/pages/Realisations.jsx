@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Banner from "../components/Banner.jsx";
 import { useLanguage } from "../i18n.jsx";
+import Seo from "../components/Seo.jsx";
 
 const projects = [
   { title: "projects.project1", category: "projects.category1", image: "water_treatment_plant_1786389558168.jpg" },
@@ -19,6 +20,13 @@ export default function Realisations() {
 
   return (
     <>
+    <Seo
+  path="/realisations"
+  titleFr="Nos Réalisations | PIRELEM Maroc"
+  titleEn="Our Projects | PIRELEM Morocco"
+  descFr="Stations d'épuration, usines de dessalement, stations de pompage et relevage réalisées par PIRELEM au Maroc."
+  descEn="Wastewater treatment plants, desalination facilities, pumping stations, and lift stations delivered by PIRELEM in Morocco."
+/>
       <Banner
         tag={t("projects.tag")}
         title={t("projects.title")}

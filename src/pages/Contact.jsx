@@ -12,6 +12,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { useLanguage } from "../i18n.jsx";
+import Seo from "../components/Seo.jsx";
 
 // 1) Create a free form at https://formspree.io with info@pirelem.com as the recipient.
 // 2) Put the form id (the part after /f/) in a .env file: VITE_FORMSPREE_ID=xxxxxxxx
@@ -23,7 +24,7 @@ const FORM_ENDPOINT = "https://formspree.io/f/mkjbbejp";
 
 
 const MAP_QUERY =
-  "Avenue Joudar Mohamed Ben Abdellah, Hay Abrar, Moulay Rachid, Casablanca, Maroc";
+  "Moulay rachid, Avenue Joudar Mohamed Ben Abdellah Hay abrar 187-1 Casablanca – Maroc";
 const MAP_SRC =
   "https://www.google.com/maps?q=" + encodeURIComponent(MAP_QUERY) + "&z=16&output=embed";
 const MAP_LINK =
@@ -96,6 +97,13 @@ export default function Contact() {
 
   return (
     <>
+    <Seo
+  path="/contact"
+  titleFr="Contact PIRELEM | Casablanca, Maroc"
+  titleEn="Contact PIRELEM | Casablanca, Morocco"
+  descFr="Contactez PIRELEM à Moulay Rachid, Casablanca : téléphone, email, horaires et plan d'accès pour vos projets hydrauliques."
+  descEn="Contact PIRELEM in Moulay Rachid, Casablanca: phone, email, hours, and map for your water engineering projects."
+/>
       <Banner
         tag={t("contact.tag")}
         title={t("contact.title")}

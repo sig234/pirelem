@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send } from "lucide-react";
+import { Bot, X, Send } from "lucide-react";
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
@@ -62,15 +62,15 @@ export default function Chatbot() {
             <input value={text} onChange={(e) => setText(e.target.value)} maxLength={500}
               placeholder="Votre question..." className="flex-1 !h-11 !rounded-xl !py-0 text-sm" />
             <button type="submit" disabled={loading} aria-label="Envoyer"
-              className="w-11 h-11 rounded-xl bg-[#00A859] hover:bg-[#009049] text-white flex items-center justify-center disabled:opacity-50">
+              className="w-11 h-11 rounded-xl bg-[#051d6e] hover:bg-[#1548f0] text-white flex items-center justify-center disabled:opacity-50">
               <Send size={18} />
             </button>
           </form>
         </div>
       )}
       <button onClick={() => setOpen(!open)} aria-label="Chat"
-        className="fixed bottom-5 right-5 z-[60] w-14 h-14 rounded-full bg-[#00A859] hover:bg-[#009049] text-white shadow-xl flex items-center justify-center transition">
-        {open ? <X size={24} /> : <MessageCircle size={24} />}
+        className="fixed bottom-5 right-5 z-[60] w-[65px] h-[65px] rounded-full bg-[#051d6e] hover:bg-[#1548f0] text-white shadow-xl flex items-center justify-center transition">
+        {open ? <X size={24} /> : <Bot size={32} />}
       </button>
     </>
   );
