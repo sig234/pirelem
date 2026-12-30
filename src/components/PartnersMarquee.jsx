@@ -1,35 +1,35 @@
 import { useLanguage } from "../i18n.jsx";
 
 const partners = [
-  { image: "/images/partners/ABRAJ.jpeg"},
-  { image: "/images/partners/AHMA.jpeg"},
-  { image: "/images/partners/BKTP.jpeg"},
-  { image: "/images/partners/CARTEL.jpeg"},
-  { image: "/images/partners/CEGELEC.jpeg"},
-  { image: "/images/partners/CTR.jpeg"},
-  { image: "/images/partners/EM.jpeg"},
-  { image: "/images/partners/JET.jpeg"},
-  { image: "/images/partners/PERI.jpeg"},
-  { image: "/images/partners/PROMETI.jpeg"},
-  { image: "/images/partners/RIAD.jpeg"},
-  { image: "/images/partners/RIVALTEC.jpeg"},
-  { image: "/images/partners/RS.jpeg"},
-  { image: "/images/partners/SOGGA.jpeg"},
-  { image: "/images/partners/SOSMAJED.jpeg"},
-  { image: "/images/partners/SRM.jpeg"},
-  { image: "/images/partners/SRMRABAT.jpeg"},
-  { image: "/images/partners/TGCC.jpeg"},
-  { image: "/images/partners/TGEM.jpeg"},
-  { image: "/images/partners/WATEC.jpeg"},
-  { image: "/images/partners/WESTPARK.jpeg"},
+  { image: "/images/partners/ABRAJ.jpeg", alt: "ABRAJ INFRA"},
+  { image: "/images/partners/AHMA.jpeg", alt: "AHMA"},
+  { image: "/images/partners/BKTP.jpeg", alt: "BKTP"},
+  { image: "/images/partners/CARTEL.jpeg", alt: "CART EL GROUP"},
+  { image: "/images/partners/CEGELEC.jpeg", alt: "CEGELEC"},
+  { image: "/images/partners/CTR.jpeg", alt: "CONSTRUCTION ET TRAVAUX ROUTIERS"},
+  { image: "/images/partners/EM.jpeg", alt: "EM ENERGIE"},
+  { image: "/images/partners/JET.jpeg", alt: "JET CONTRACTORS"},
+  { image: "/images/partners/PERI.jpeg", alt: "PERI"},
+  { image: "/images/partners/PROMETI.jpeg", alt: "PROMETI"},
+  { image: "/images/partners/RIAD.jpeg", alt: "RIAD TRAVAUX DIVERS DE CONSTRUCTION"},
+  { image: "/images/partners/RIVALTEC.jpeg", alt: "RIVALTEC"},
+  { image: "/images/partners/RS.jpeg", alt: "RS BUILDING CONTRACTORS"},
+  { image: "/images/partners/SOGEA.jpeg", alt: "SOGEA MAROC"},
+  { image: "/images/partners/SOSMAJED.jpeg", alt: "SOSMAJED"},
+  { image: "/images/partners/SRM.jpeg", alt: "SRM CASA-STAT"},
+  { image: "/images/partners/SRMRABAT.jpeg", alt: "SRM RABAT"},
+  { image: "/images/partners/TGCC.jpeg", alt: "TGCC"},
+  { image: "/images/partners/TGEM.jpeg", alt: "TGEM"},
+  { image: "/images/partners/WATEC.jpeg", alt: "WATEC WATER TECHNOLOGIES"},
+  { image: "/images/partners/WESTPARK.jpeg", alt: "WEST PARK OFFICES & STORES"},
 ];
 
 function PartnerLogos({ copy }) {
   return (
     <div className="partners-marquee__group" role="list" aria-hidden={copy ? "true" : undefined}>
       {partners.map((partner) => (
-        <div className="partners-marquee__card" role="listitem" key={`${copy}-${partner.name}`}>
-          <img src={partner.image} loading="lazy" />
+        <div className="partners-marquee__card" role="listitem" key={`${copy}-${partner.alt}`}>
+          <img src={partner.image} loading="lazy" alt={partner.alt} />
         </div>
       ))}
     </div>
