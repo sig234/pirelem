@@ -3,9 +3,9 @@ import { createContext, useContext, useEffect, useState } from "react";
 const translations = {
   fr: {
     meta: {
-      title: "PIRELEM | Expert en Traitement des Eaux & Ingénierie Hydraulique",
+      title: "PIRELEM | Expert en Traitement des Eaux & Ingénierie Hydraulique au Maroc",
       description:
-        "PIRELEM, spécialiste des solutions de traitement des eaux usées, osmose inverse, stations de pompage et équipements hydrauliques. Études, fourniture, travaux, mise en marche et exploitation.",
+        "PIRELEM, expert en traitement des eaux au Maroc : stations d'épuration, osmose inverse, dessalement, pompage et solutions hydrauliques industrielles clés en main. Études, fourniture, travaux, mise en marche et exploitation."
     },
     header: {
       tagline: "Ingénierie · Travaux · Équipements Hydrauliques",

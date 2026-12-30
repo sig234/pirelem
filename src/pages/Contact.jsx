@@ -22,13 +22,10 @@ const FORM_ENDPOINT = "https://formspree.io/f/mkjbbejp";
   //"https://formspree.io/f/" + (import.meta.env.VITE_FORMSPREE_ID || "YOUR_FORM_ID");
 
 
-
-const MAP_QUERY =
-  "Moulay rachid, Avenue Joudar Mohamed Ben Abdellah Hay abrar 187-1 Casablanca – Maroc";
 const MAP_SRC =
-  "https://www.google.com/maps?q=" + encodeURIComponent(MAP_QUERY) + "&z=16&output=embed";
-const MAP_LINK =
-  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(MAP_QUERY);
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d207.79792646332507!2d-7.525780015994787!3d33.559434193658376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7cd66b196892f%3A0xfde471055bab303d!2sPIRELEM!5e0!3m2!1sfr!2sma!4v1798627883729!5m2!1sfr!2sma";
+const MAP_LINK = "https://maps.app.goo.gl/ruuaPL6QWto2kszN6";
+
 
 const domains = [
   { value: "Traitement des eaux usées", key: "expertise.waste.label" },
