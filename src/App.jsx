@@ -17,8 +17,8 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/expertises" element={<Expertises />} />
         <Route path="/expertises/:slug" element={<PoleDetail />} />
-        <Route path="/realisations" element={<Realisations />} />
-        <Route path="/realisations/:slug" element={<CaseDetail />} />
+        {/* <Route path="/realisations" element={<Realisations />} /> */}
+        {/* <Route path="/realisations/:slug" element={<CaseDetail />} /> */}
         <Route path="/contact" element={<Contact />} />
         <Route path="/devis" element={<Devis />} />
         <Route path="*" element={<Home />} />

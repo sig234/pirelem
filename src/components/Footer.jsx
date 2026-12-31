@@ -6,7 +6,7 @@ import { useLanguage } from "../i18n.jsx";
 const links = [
   ["group", "/about"],
   ["expertise", "/expertises"],
-  ["projects", "/realisations"],
+  // ["projects", "/realisations"],
   ["contact", "/contact"],
 ];
 

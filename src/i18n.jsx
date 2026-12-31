@@ -14,7 +14,7 @@ const translations = {
       mission: "Notre mission",
       values: "Nos valeurs",
       expertise: "Pôles d'Expertise",
-      projects: "Réalisations",
+      // projects: "Réalisations",
       contact: "Contact",
       quote: "Demander un Devis",
       menu: "Menu",
@@ -25,7 +25,7 @@ const translations = {
     footer: {
       group: "Groupe",
       expertise: "Pôles d'expertise",
-      projects: "Réalisations",
+      // projects: "Réalisations",
       contact: "Contact",
       contactInfo: "Informations de contact",
       write: "Nous écrire :",

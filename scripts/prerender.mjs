@@ -1,7 +1,7 @@
 // Après "vite build" : un HTML par page (title, meta, H1, contenu) + sitemap
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { poles } from "../src/data/poles.js";
-import { cases } from "../src/data/cases.js";
+import { cases, getCaseFacts, getCaseSeo } from "../src/data/cases.js";
 
 const SITE = "https://pirelem.com";
 const tpl = readFileSync("dist/index.html", "utf8");
@@ -24,6 +24,13 @@ const nav = `<nav><ul>${[
   .join("")}</ul></nav>`;
 const poleLinks = `<ul>${poles.map((p) => link("/expertises/" + p.id, p.h1)).join("")}</ul>`;
 const caseLinks = `<ul>${cases.map((c) => link("/realisations/" + c.slug, c.title)).join("")}</ul>`;
+
+const caseBody = (c) =>
+  `<ul>${getCaseFacts(c).map(([k, v]) => `<li>${esc(k)} : ${esc(v)}</li>`).join("")}</ul>` +
+  (c.description
+    ? "<h2>Description du projet</h2>" + c.description.split("\n\n").map((p) => `<p>${esc(p)}</p>`).join("")
+    : "") +
+  `<ul>${poles.filter((p) => c.poles.includes(p.id)).map((p) => link("/expertises/" + p.id, p.h1)).join("")}</ul>`;
 
 const pages = [
   {
@@ -49,8 +56,8 @@ const pages = [
   },
   {
     path: "/realisations",
-    title: "Projets de Traitement des Eaux au Maroc | PIRELEM",
-    desc: "Cas types : station d'épuration, osmose inverse, pompage et relevage au Maroc.",
+    title: "Réalisations : pompage, relevage et osmose inverse au Maroc | PIRELEM",
+    desc: "Projets PIRELEM au Maroc : stations des eaux pluviales, traitement des eaux usées, osmose inverse, surpresseurs et stations de pompage.",
     h1: "Nos réalisations",
     body: caseLinks,
   },
@@ -88,14 +95,18 @@ const pages = [
   })),
   ...cases.map((c) => ({
     path: "/realisations/" + c.slug,
-    title: c.title + " | PIRELEM",
-    desc: `${c.title}, ${c.lieu} : ${c.filiere}.`.slice(0, 160),
+    ...getCaseSeo(c),
     h1: c.title,
-    body:
-      "<p>Cas type illustratif.</p>" +
-      block("Le défi", c.defi) +
-      block("La solution", c.solution) +
-      block("Le résultat visé", c.resultat),
+    body: caseBody(c),
+    ld: {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        ["Accueil", "/"],
+        ["Réalisations", "/realisations"],
+        [c.title, "/realisations/" + c.slug],
+      ].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + path })),
+    },
   })),
 ];
 

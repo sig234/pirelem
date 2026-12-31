@@ -108,7 +108,7 @@ const languageSwitch = (
                 </div>
               </div>
               <NavLink to="/expertises" className={linkCls}>{t("header.expertise")}</NavLink>
-              <NavLink to="/realisations" className={linkCls}>{t("header.projects")}</NavLink>
+              {/* <NavLink to="/realisations" className={linkCls}>{t("header.projects")}</NavLink> */}
               <NavLink to="/contact" className={linkCls}>{t("header.contact")}</NavLink>
             </nav>
 
@@ -132,7 +132,7 @@ const languageSwitch = (
               <Link key={to} to={to} className="block py-2 pl-4 text-sm text-[#0A2540]/70">{t("header." + key)}</Link>
             ))}
             <Link to="/expertises" className="block py-2.5 font-semibold text-[#0A2540]">{t("header.expertise")}</Link>
-            <Link to="/realisations" className="block py-2.5 font-semibold text-[#0A2540]">{t("header.projects")}</Link>
+            {/* <Link to="/realisations" className="block py-2.5 font-semibold text-[#0A2540]">{t("header.projects")}</Link> */}
             <Link to="/contact" className="block py-2.5 font-semibold text-[#0A2540]">{t("header.contact")}</Link>
             <Link to="/devis" className="inline-flex items-center gap-3 bg-[#00A859] text-white px-6 py-3 font-semibold text-sm mt-2">
               {t("header.quote")} <Arrow />
