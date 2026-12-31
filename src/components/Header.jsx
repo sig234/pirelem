@@ -91,7 +91,7 @@ const languageSwitch = (
         <div className="container mx-auto px-8">
           <div className="flex items-center justify-between h-20">
             <Link to="/" className="flex-shrink-0">
-              <img src="/images/logo-pirelem.png" alt="PIRELEM" className="h-12 w-auto object-contain" />
+              <img src="/images/logo-pirelem.png" alt="PIRELEM" className="h-16 w-auto object-contain" />
             </Link>
 
             <nav className="hidden lg:flex items-center gap-1">

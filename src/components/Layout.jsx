@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header.jsx";
+import CtaDevis from "./CtaDevis.jsx";
 import Footer from "./Footer.jsx";
 import WhatsAppButton from "./WhatsAppButton.jsx";
 import Chatbot from "./Chatbot.jsx";
@@ -11,7 +12,10 @@ function ScrollManager() {
   useEffect(() => {
     if (hash) {
       const el = document.getElementById(hash.slice(1));
-      if (el) { el.scrollIntoView(); return; }
+      if (el) {
+        el.scrollIntoView();
+        return;
+      }
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
@@ -19,15 +23,19 @@ function ScrollManager() {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation();
+
   return (
     <>
       <ScrollManager />
       <Header />
-      <main><Outlet /></main>
+      <main>
+        <Outlet />
+      </main>
+      {pathname.replace(/\/+$/, "") !== "/devis" && <CtaDevis />}
       <Footer />
       <WhatsAppButton />
       <Chatbot />
     </>
   );
 }
-

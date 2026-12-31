@@ -266,7 +266,7 @@ const translations = {
       success:
         "Merci ! Votre demande a bien été envoyée. Nous vous répondons sous 24h.",
       error: "L'envoi a échoué. Réessayez ou écrivez-nous à",
-      mapTitle: "Localisation PIRELEM – Hay El Houria, Casablanca",
+      mapTitle: "Localisation PIRELEM – Moulay Rachid, Casablanca",
       findUs: "Nous trouver",
       openMap: "Ouvrir dans Google Maps",
       whatsapp: "Contacter PIRELEM sur WhatsApp",
@@ -577,7 +577,7 @@ const translations = {
       success:
         "Thank you! Your request has been sent. We will get back to you within 24 hours.",
       error: "Sending failed. Please try again or email us at",
-      mapTitle: "PIRELEM location – Hay El Houria, Casablanca",
+      mapTitle: "PIRELEM location – Moulay Rachid, Casablanca",
       findUs: "Find us",
       openMap: "Open in Google Maps",
       whatsapp: "Contact PIRELEM on WhatsApp",

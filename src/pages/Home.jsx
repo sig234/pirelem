@@ -9,12 +9,11 @@ import {
   CircleArrowUp,
   Wrench,
 } from "lucide-react";
-import { expertises } from "../data/expertises.js";
+import { getPoleCopy, poles } from "../data/poles.js";
 import AboutIntro from "../components/AboutIntro.jsx";
 import Stats from "../components/Stats.jsx";
 import Reveal from "../components/Reveal.jsx";
 import Arrow from "../components/Arrow.jsx";
-import { getExpertiseCopy } from "../data/expertises.js";
 import { useLanguage } from "../i18n.jsx";
 import PartnersMarquee from "../components/PartnersMarquee.jsx";
 import Seo from "../components/Seo.jsx";
@@ -66,8 +65,8 @@ const fade = (delay) => ({
 export default function Home() {
   const [i, setI] = useState(0);
   const { t } = useLanguage();
-  const localizedExpertises = expertises.map((item) =>
-    getExpertiseCopy(item, t),
+  const localizedExpertises = poles.map((pole) =>
+    getPoleCopy(pole, t),
   );
 
   // autoplay every 6s; the timer restarts after each change (also after a manual click)
@@ -248,7 +247,7 @@ export default function Home() {
                       {e.desc}
                     </p>
                     <Link
-                      to={"/expertises?tab=" + e.id}
+                      to={"/expertises/" + e.id}
                       className="inline-flex items-center gap-3 text-sm font-semibold text-[#0A2540] group-hover:text-[#00A859] transition-colors"
                     >
                       {t("home.learnMore")} <Arrow />
@@ -267,49 +266,6 @@ export default function Home() {
       {/* ---------- PARTNERS ---------- */}
       <PartnersMarquee />
 
-      {/* ---------- CTA ---------- */}
-      <section className="relative py-24 bg-[#050E1A] overflow-hidden border-t-[3px] border-[#00A859]">
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=2000&q=60"
-            alt=""
-            className="w-full h-full object-cover opacity-15"
-          />
-          <div className="absolute inset-0 bg-[#050E1A]/70" />
-        </div>
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#00A859]/60 to-transparent" />
-        <div className="relative z-10 container mx-auto px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <Reveal x={-30}>
-              <span className="line-separator mb-6" />
-              <h2 className="text-4xl md:text-5xl font-black text-white leading-tight">
-                {t("home.ctaTitle")}
-                <br />
-                <span className="gradient-text">{t("home.ctaHighlight")}</span>
-              </h2>
-            </Reveal>
-            <Reveal x={30}>
-              <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                {t("home.ctaDescription")}
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  to="/devis"
-                  className="inline-flex items-center gap-3 bg-[#00A859] hover:bg-[#009049] text-white px-8 py-4 font-semibold tracking-wide transition-all text-sm hover:shadow-xl hover:shadow-emerald-900/30"
-                >
-                  {t("home.freeQuote")} <Arrow />
-                </Link>
-                <a
-                  href="tel:+212621814165"
-                  className="inline-flex items-center gap-3 border border-white/20 hover:border-[#00A859] text-white px-8 py-4 font-semibold tracking-wide transition-all text-sm hover:bg-[#00A859]/10"
-                >
-                  (+212) 6.21.81.41.65
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
